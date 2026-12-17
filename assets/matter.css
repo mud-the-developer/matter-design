@@ -1,0 +1,365 @@
+/* Matter Design surfaces for HTML. Add `m` plus one material class to a container.
+   Text, icons, charts and focus rings are never filtered: only the surface is.
+   --m-d is the depth unit (shadow reach and rim width); --m-r is the corner radius.
+   data-relief="planar" on the element or an ancestor removes cast shadow and curvature shade;
+   data-relief="shallow" (the default) restores them. */
+:root {
+  /* Ink on surfaces. Material faces stay light in both themes, so these never change. */
+  --m-ink: #17191c;
+  --m-muted: #454a52;
+  --m-surface: #fff;
+  --m-hair: #c3c8cf;
+  --m-edge: #707780;
+  --m-flat-border: #707780;
+  --m-flat-w: 1.25px;
+  --m-accent: #80c5ff;
+  --m-accent-ink: #1c4b70;
+  --m-shade: 31 31 31;
+  /* The canvas and what sits directly on it. These follow the theme. */
+  --m-canvas: #f1f2f3;
+  --m-atmo-hi: #fafbfb;
+  --m-atmo-haze: #e6e8e9;
+  --m-atmo-depth: #dadcde;
+  --m-studio: #fafbfb;
+  --m-parent: #f3f4f6;
+  --m-parent-hair: #c3c8cf;
+  --m-canvas-ink: #17191c;
+  --m-canvas-muted: #454a52;
+  --m-intensity: 1; /* atmosphere strength, 0 to 1 */
+  --m-tint-strength: 1; /* material identity colour: 1 as designed, 0 monochrome */
+  --m-relief: 1; /* 1 shallow relief, 0 planar; set through data-relief */
+}
+
+[data-theme="dark"] {
+  --m-canvas: #1f2021;
+  --m-atmo-hi: #333537;
+  --m-atmo-haze: #1a1b1c;
+  --m-atmo-depth: #121314;
+  --m-studio: #1f2021;
+  --m-parent: #2a2e34;
+  --m-parent-hair: #4a515a;
+  --m-canvas-ink: #f3f4f6;
+  --m-canvas-muted: #b9bfc7;
+}
+
+/* Background modes: broad overlapping light and shade fields, gradients only, no noise.
+   Variation sits at the edges; the middle stays quiet for information. */
+[data-background] {
+  --m-hi: color-mix(in srgb, var(--m-atmo-hi) calc(var(--m-intensity) * 100%), transparent);
+  --m-hi-2: color-mix(in srgb, var(--m-atmo-hi) calc(var(--m-intensity) * 50%), transparent);
+  --m-lo: color-mix(in srgb, var(--m-atmo-depth) calc(var(--m-intensity) * 62%), transparent);
+  --m-lo-2: color-mix(in srgb, var(--m-atmo-depth) calc(var(--m-intensity) * 30%), transparent);
+  --m-dp: color-mix(in srgb, var(--m-atmo-depth) calc(var(--m-intensity) * 100%), transparent);
+  --m-dp-2: color-mix(in srgb, var(--m-atmo-depth) calc(var(--m-intensity) * 50%), transparent);
+  --m-hz: color-mix(in srgb, var(--m-atmo-haze) calc(var(--m-intensity) * 100%), transparent);
+  --m-hz-2: color-mix(in srgb, var(--m-atmo-haze) calc(var(--m-intensity) * 50%), transparent);
+  color: var(--m-canvas-ink);
+  background-color: var(--m-canvas);
+  background-attachment: fixed;
+}
+[data-background="haze"] {
+  background-image: radial-gradient(70% 54% at 6% 0%, var(--m-hi), var(--m-hi-2) 48%, transparent),
+    radial-gradient(50% 32% at 0% 98%, var(--m-hz), var(--m-hz-2) 48%, transparent),
+    radial-gradient(46% 44% at 94% 12%, var(--m-hz), var(--m-hz-2) 48%, transparent),
+    radial-gradient(74% 60% at 98% 100%, var(--m-dp), var(--m-dp-2) 48%, transparent);
+}
+[data-background="silk"] {
+  background-image: linear-gradient(166deg, var(--m-hi), var(--m-hi-2) 30%, transparent 55%, var(--m-lo-2) 80%, var(--m-lo));
+}
+[data-background="studio"] { background-color: var(--m-studio); }
+
+/* Information & structural contrast modes, independent of material finish. */
+[data-contrast="soft"] { --m-flat-border: #707780; --m-flat-w: 1px; }
+[data-contrast="balanced"] { --m-flat-border: #707780; --m-flat-w: 1.25px; }
+[data-contrast="sharp"] { --m-flat-border: #454a52; --m-flat-w: 1.5px; }
+
+[data-relief="planar"] { --m-relief: 0; }
+[data-relief="shallow"] { --m-relief: 1; }
+
+.m, .m-pip {
+  --m-d: 8px;
+  /* Identity palettes: porcelain white, champagne silver, ice blue. Each colour is mixed with the grey
+     of the same luminance, so --m-tint-strength 0 on any subtree is a monochrome version. */
+  --m-k: calc(var(--m-tint-strength) * 100%);
+  --m-porcelain: color-mix(in srgb, #f7f7f5 var(--m-k), #f7f7f7);
+  --m-porcelain-shade: color-mix(in srgb, #e0e2e3 var(--m-k), #e2e2e2);
+  --m-occlusion: color-mix(in srgb, #a9aeb3 var(--m-k), #adadad);
+  --m-champagne-hi: color-mix(in srgb, #fffcf4 var(--m-k), #fcfcfc);
+  --m-champagne: color-mix(in srgb, #ede3cf var(--m-k), #e4e4e4);
+  --m-silver: color-mix(in srgb, #c4c6c8 var(--m-k), #c6c6c6);
+  --m-silver-shade: color-mix(in srgb, #a8aaae var(--m-k), #aaaaaa);
+  --m-ice-hi: color-mix(in srgb, #f9fcff var(--m-k), #fcfcfc);
+  --m-ice: color-mix(in srgb, #e5eff7 var(--m-k), #ededed);
+  --m-ice-edge: color-mix(in srgb, #b6cedf var(--m-k), #cacaca);
+  --m-ice-deep: color-mix(in srgb, #8ea9bd var(--m-k), #a5a5a5);
+  --m-ice-rim: color-mix(in srgb, #5f7c91 var(--m-k), #777777);
+}
+
+.m {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  border-radius: var(--m-r, 16px);
+  color: var(--m-ink);
+}
+
+/* Flat: no material. The default for charts, tables and long text. */
+.m-flat {
+  background: var(--m-surface);
+  box-shadow: inset 0 0 0 var(--m-flat-w) var(--m-flat-border);
+}
+
+/* A small indicator in a family's identity colour. A supporting cue with no meaning: not a state, not an accent. */
+.m-pip {
+  display: inline-block;
+  width: 14px;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(var(--m-porcelain-shade), var(--m-porcelain));
+  box-shadow: 0 0 0 .8px var(--m-occlusion);
+}
+.m-pip[data-family="polished"] { background: linear-gradient(var(--m-champagne-hi), var(--m-champagne)); box-shadow: 0 0 0 .8px var(--m-silver-shade); }
+.m-pip[data-family="glassy"] { background: linear-gradient(var(--m-ice-hi), var(--m-ice-edge)); box-shadow: 0 0 0 .8px var(--m-ice-rim); }
+
+/* ---- Matte: porcelain white. Form comes from shade, never from a rim or a reflection. ---- */
+/* Matte Ceramic: dense white porcelain. One broad pool of light on a nearly flat face, a narrow band of
+   shade on the far edge, a precise chamfer lit toward the light. */
+.m-matte-ceramic {
+  background: radial-gradient(59% 59% at 31% 23%, #fff, rgb(255 255 255 / 18%) 42%, transparent),
+    linear-gradient(151deg, #fcfcfc, var(--m-porcelain) 46%, var(--m-porcelain-shade) 83%, #efefef);
+  box-shadow: inset 1px 1px 0 rgb(255 255 255 / 95%), inset -1px -1px 0 rgb(255 255 255 / 48%),
+    inset calc(var(--m-d) * -.32) calc(var(--m-d) * -.48) calc(var(--m-d) * .92) rgb(115 115 115 / calc(var(--m-relief) * 45%)),
+    0 0 0 .8px color-mix(in srgb, var(--m-occlusion) 85%, transparent),
+    0 1.2px 2px rgb(var(--m-shade) / 16%),
+    calc(var(--m-d) * .15) calc(var(--m-d) * .7) calc(var(--m-d) * 1.5) rgb(var(--m-shade) / calc(var(--m-relief) * 14%));
+}
+
+/* Soft Clay: the softest matte. No chamfer; light and shade ease over a wide band to model a pillowed form. */
+.m-soft-clay {
+  background: linear-gradient(148deg, var(--m-porcelain), #fafafa 30%, var(--m-porcelain-shade) 76%, #d2d2d2);
+  box-shadow: inset calc(var(--m-d) * .5) calc(var(--m-d) * .72) calc(var(--m-d) * 1.7) rgb(255 255 255 / calc(var(--m-relief) * 90%)),
+    inset calc(var(--m-d) * -.75) calc(var(--m-d) * -1.1) calc(var(--m-d) * 2.3) rgb(124 124 124 / calc(var(--m-relief) * 43%)),
+    0 0 0 .8px color-mix(in srgb, var(--m-occlusion) 80%, transparent),
+    0 1.2px 2px rgb(var(--m-shade) / 14%),
+    calc(var(--m-d) * .35) calc(var(--m-d) * .7) calc(var(--m-d) * 1.2) rgb(var(--m-shade) / calc(var(--m-relief) * 16%));
+}
+
+/* Satin Metal: the matte metal, from the same white palette. Its light is directional: one broad band,
+   brighter toward the light, and brushing kept below a visible pattern. A material texture, never a background. */
+.m-satin-metal {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.025 .75' numOctaves='1' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .45 0 0 0 0 .45 1 0 0 0 -.45'/%3E%3C/filter%3E%3Crect width='400' height='200' filter='url(%23b)' opacity='.055'/%3E%3C/svg%3E") center / 100% 100% no-repeat,
+    linear-gradient(101deg, rgb(255 255 255 / 26%), transparent 52%, color-mix(in srgb, var(--m-occlusion) 19%, transparent)),
+    linear-gradient(171deg, var(--m-silver), #e9e9e9 17%, #fff 34%, #eaeaea 48%, #b5b5b5 73%, #e4e4e4 95%, #c7c7c7);
+  box-shadow: inset 0 1.2px 0 rgb(255 255 255 / 95%), inset 0 -1.2px 0 rgb(125 125 125 / 55%),
+    inset 0 calc(var(--m-d) * -.14) calc(var(--m-d) * .4) rgb(90 90 90 / calc(var(--m-relief) * 42%)),
+    0 0 0 .75px rgb(130 130 130 / 70%),
+    0 1.6px 2.6px rgb(var(--m-shade) / 20%),
+    0 calc(var(--m-d) * .5) calc(var(--m-d) * 1.05) rgb(var(--m-shade) / calc(var(--m-relief) * 16%));
+}
+
+/* ---- Polished: champagne silver. Warmth sits in the reflected light; the shade stays neutral. ---- */
+/* Soft Polished Metal: one continuous studio reflection. The upper face is a large light, white at its
+   peak with champagne gathering toward a soft horizon; below it neutral shade lifts to a pale floor
+   bounce along the lower edge. Crisp accents are few: a specular line on part of the horizon, a glint
+   near the lit corner. The upper arc of the floor gradient sets the horizon. Labels sit beside it. */
+.m-soft-polished-metal {
+  background: radial-gradient(17% 4% at 24% 8%, #fff, transparent),
+    radial-gradient(87% 58% at 52% 102%, #fafafa, #ebebeb 24%, var(--m-silver) 47%,
+      var(--m-silver-shade) 76%, #919191 94%, #fff 99%, var(--m-champagne-hi) 101%,
+      color-mix(in srgb, #e4cda6 var(--m-k), #cfcfcf) 106%, transparent 123%),
+    linear-gradient(166deg, #b2b2b2, #fff 24%, var(--m-champagne-hi) 37%, var(--m-champagne) 61%, #e6e6e6);
+  box-shadow: inset 0 1.4px 0 var(--m-champagne-hi), inset 0 -1.2px 0 rgb(255 255 255 / 75%),
+    inset 0 calc(var(--m-d) * -.2) calc(var(--m-d) * .68) rgb(98 98 98 / calc(var(--m-relief) * 46%)),
+    0 0 0 .75px rgb(122 122 122 / 80%),
+    0 1.2px 2.4px rgb(var(--m-shade) / 18%),
+    calc(var(--m-d) * .15) calc(var(--m-d) * .65) calc(var(--m-d) * 1.2) rgb(var(--m-shade) / calc(var(--m-relief) * 20%));
+}
+
+/* Mirror Chrome, opt-in: a high-contrast studio reflection. One dark sweep, a broad light above, a floor bounce below. */
+.m-mirror-chrome {
+  background: radial-gradient(22% 7% at 27% 17%, #ffffff, transparent),
+    linear-gradient(transparent 84%, color-mix(in srgb, var(--m-champagne-hi) 90%, transparent) 97%),
+    radial-gradient(95% 15% at 50% 66%, #1a1a1a, rgb(26 26 26 / 86%) 55%, transparent),
+    radial-gradient(95% 17% at 50% 20%, #ffffff, rgb(255 255 255 / 72%) 50%, transparent),
+    linear-gradient(170deg, #ffffff, #d9d9d9 34%, #919191 62%, #ebebeb);
+  box-shadow: inset 0 0 calc(var(--m-d) * .5) rgb(17 17 17 / 50%), inset 0 1.3px 0 rgb(255 255 255 / 92%),
+    0 0 0 .75px rgb(93 93 93 / 65%),
+    0 calc(var(--m-d) * .7) calc(var(--m-d) * 1.1) rgb(var(--m-shade) / calc(var(--m-relief) * 28%));
+}
+
+/* Liquid Chrome: one reflected card pinches, then opens up the side. The neutral
+   floor and fold overlay the tintable light. All are backgrounds, never a mask
+   on the control or its focus outline. */
+.m-liquid-chrome {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E\
+    %3Cdefs%3E%3CradialGradient id='floor' cx='.42' cy='.84' r='.81'%3E%3Cstop stop-color='white'/%3E%3Cstop offset='.26' stop-color='%23e6e6e6'/%3E%3Cstop offset='.61' stop-color='%235b5b5b'/%3E%3Cstop offset='.98' stop-color='%23eee'/%3E%3C/radialGradient%3E\
+    %3ClinearGradient id='fold' y2='.16'%3E%3Cstop stop-color='%23bbb'/%3E%3Cstop offset='.16' stop-color='%23494949'/%3E%3Cstop offset='.34' stop-color='%23979797'/%3E%3Cstop offset='.69' stop-color='%233d3d3d'/%3E%3Cstop offset='1' stop-color='%239c9c9c' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E\
+    %3Cpath fill='url(%23floor)' d='M0 27C8 99 27 57 50 50.6C73 44.2 104 72 72 0H100V100H0Z'/%3E\
+    %3Cpath fill='url(%23fold)' d='M0 27C8 99 27 57 50 50.6C73 44.2 104 72 72 0C116 82 76 48.8 50 55.4C24 62 4 132 0 27Z'/%3E\
+    %3Cpath fill='white' d='M12 23Q19 11 33 10Q21 13 12 23M9 65C19 75 32 54 50 50.6C32 56 18 76 9 65'/%3E%3C/svg%3E") center / 100% 100% no-repeat,
+    radial-gradient(83% 57% at 33% 57%, #fff, var(--m-champagne-hi) 27%, var(--m-champagne) 46%, #fbfbfb 62%, #8f8f8f 85%, #555);
+  box-shadow: inset 0 1px 1px rgb(255 255 255 / 95%),
+    inset calc(var(--m-d) * .5) calc(var(--m-d) * .44) calc(var(--m-d) * .42) rgb(255 255 255 / 88%),
+    inset calc(var(--m-d) * -.5) calc(var(--m-d) * -.75) calc(var(--m-d) * .4) rgb(255 255 255 / 76%),
+    inset calc(var(--m-d) * -1.15) calc(var(--m-d) * -1.25) calc(var(--m-d) * .62) rgb(58 58 58 / 53%),
+    0 0 0 .75px rgb(98 98 98 / 65%),
+    0 1.2px 2.4px rgb(var(--m-shade) / 20%),
+    0 calc(var(--m-d) * .75) calc(var(--m-d) * 1.1) rgb(var(--m-shade) / calc(var(--m-relief) * 26%));
+}
+
+/* Glossy Enamel: white lacquer under a clear coat. The body is calm and neutral; champagne sits only in
+   the bounce along the lower edge and the lit edge. --m-tint colours the body. */
+.m-glossy-enamel {
+  background: radial-gradient(78% 21% at 54% 100%, color-mix(in srgb, #f7e8cb var(--m-k), #e9e9e9) 15%, transparent),
+    linear-gradient(164deg, rgb(40 40 40 / 14%), transparent 45%, rgb(255 255 255 / 35%) 53%, rgb(40 40 40 / 14%) 84%, transparent),
+    var(--m-tint, #f6f6f6);
+  box-shadow: inset 0 1.5px 1px var(--m-champagne-hi),
+    inset calc(var(--m-d) * -.34) calc(var(--m-d) * -.46) calc(var(--m-d) * 1.05) rgb(118 118 118 / calc(var(--m-relief) * 32%)),
+    0 0 0 .8px rgb(138 138 138 / 65%),
+    0 1.2px 2.4px rgb(var(--m-shade) / 18%),
+    calc(var(--m-d) * .15) calc(var(--m-d) * .6) calc(var(--m-d) * 1.2) rgb(var(--m-shade) / calc(var(--m-relief) * 18%));
+}
+/* The one highlight the coat mirrors takes its shape from the lit corner: broad along the top, a hairline
+   down the side, fading out along both. It stays compact on a large panel. */
+.m-glossy-enamel::before {
+  content: "";
+  position: absolute;
+  inset: min(6%, 5px) auto auto min(6%, 5px);
+  width: min(62%, 96px);
+  height: min(62%, 60px);
+  z-index: -1;
+  box-sizing: border-box;
+  border: solid #ffffff;
+  border-width: min(calc(var(--m-d) * .84), 7px) 0 0 min(calc(var(--m-d) * .22), 2px);
+  border-radius: calc(var(--m-r, 16px) * .85) 0 0 0;
+  -webkit-mask: linear-gradient(135deg, #000000 22%, transparent 48%);
+  mask: linear-gradient(135deg, #000000 22%, transparent 48%);
+  pointer-events: none;
+}
+
+/* ---- Glassy: ice blue. A near-neutral centre; the colour gathers at the lateral edges and where the
+   glass is thick. Only Silver and Frosted have continuous lit rims. */
+/* Silver Glass hides the scene: a pale silvered pane. Its density gathers at the lateral edges, fullest
+   at mid height and gone at the corners, lighter on the lit side. The rim band is dark on the sides,
+   bright above and quieter below. One functional outline, no cast shadow. */
+.m-silver-glass {
+  --m-band: color-mix(in srgb, var(--m-ice-rim) 50%, var(--m-ice-deep));
+  border: 2.4px solid transparent;
+  background: radial-gradient(calc(var(--m-d) * 1.9) 55% at 0% 52%, color-mix(in srgb, var(--m-band) 54%, transparent), transparent) padding-box,
+    radial-gradient(calc(var(--m-d) * 1.9) 55% at 100% 52%, color-mix(in srgb, var(--m-band) 79%, transparent), transparent) padding-box,
+    linear-gradient(174deg, var(--m-ice), var(--m-ice-hi) 23%, var(--m-ice) 72%, var(--m-ice-hi)) padding-box,
+    linear-gradient(#ffffff, var(--m-ice-hi) 14%, var(--m-band) 32%, var(--m-band) 70%, var(--m-ice) 90%, var(--m-ice-hi)) border-box;
+  box-shadow: inset 0 1.1px 0 rgb(255 255 255 / 95%), inset 0 -1.1px 0 rgb(255 255 255 / 75%),
+    inset 0 0 calc(var(--m-d) * .6) color-mix(in srgb, var(--m-ice-deep) 20%, transparent), 0 0 0 1.15px var(--m-ice-rim);
+}
+
+/* Opaque faces first. Frosted keeps its continuous rim; transmitting Liquid has local reflections. */
+.m-frosted-glass,
+.m-liquid-glass {
+  border: 1.5px solid;
+  border-color: #ffffff var(--m-ice-deep) rgb(255 255 255 / 92%);
+  background: linear-gradient(var(--m-ice-hi), var(--m-ice)) padding-box;
+  box-shadow: 0 0 0 .85px color-mix(in srgb, var(--m-ice-rim) 60%, transparent),
+    0 calc(var(--m-d) * .5) calc(var(--m-d) * 1.2) rgb(var(--m-shade) / calc(var(--m-relief) * 12%));
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  /* Frosted Glass diffuses the scene, still legible as a shape, under a milky veil that is whitest toward the light. */
+  .m-frosted-glass {
+    --m-diffusion: var(--m-blur, clamp(2px, calc(var(--m-d) * .38), 10px));
+    --m-solid-shading: inset 0 0 var(--m-d) color-mix(in srgb, var(--m-ice-edge) 60%, transparent);
+    background: radial-gradient(52% 52% at 22% 16%, rgb(255 255 255 / 62%), transparent) padding-box,
+      linear-gradient(159deg, rgb(255 255 255 / 74%), color-mix(in srgb, var(--m-ice-hi) 32%, transparent) 52%,
+        color-mix(in srgb, var(--m-ice-edge) 35%, transparent) 84%, rgb(255 255 255 / 59%)) padding-box;
+    -webkit-backdrop-filter: blur(var(--m-diffusion));
+    backdrop-filter: blur(var(--m-diffusion));
+    box-shadow: inset 0 0 0 calc(var(--m-d) * .4) rgb(255 255 255 / 20%),
+      inset calc(var(--m-d) * .12) calc(var(--m-d) * .18) calc(var(--m-d) * .5) rgb(255 255 255 / 70%),
+      var(--m-opaque-shading, inset 0 calc(var(--m-d) * -.28) calc(var(--m-d) * 1.22) color-mix(in srgb, var(--m-ice-deep) 56%, transparent)),
+      0 0 0 .8px color-mix(in srgb, var(--m-ice-rim) 60%, transparent),
+      0 1.2px 2.4px rgb(var(--m-shade) / 9%),
+      calc(var(--m-d) * .12) calc(var(--m-d) * .5) calc(var(--m-d) * 1.2) rgb(var(--m-shade) / calc(var(--m-relief) * 12%));
+  }
+
+  /* No face wash: scenery stays in register. CSS cannot bend it. */
+  .m-liquid-glass {
+    --m-solid-shading: calc(var(--m-d) * .12) calc(var(--m-d) * .55) calc(var(--m-d) * 1.1) rgb(var(--m-shade) / calc(var(--m-relief) * 13%));
+    border: 1px solid var(--m-opaque-edge, color-mix(in srgb, var(--m-ice-rim) 78%, transparent));
+    background: transparent;
+    box-shadow: var(--m-opaque-shading,
+      inset calc(var(--m-d) * -.16) calc(var(--m-d) * -.24) calc(var(--m-d) * .82) color-mix(in srgb, var(--m-ice-rim) 62%, transparent),
+      inset 0 0 calc(var(--m-d) * .62) color-mix(in srgb, var(--m-ice-deep) 43%, transparent),
+      var(--m-solid-shading));
+  }
+
+  /* Catch the light at one corner and return a little at the far edge; leave the long sides quiet. */
+  .m-liquid-glass::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    border-radius: inherit;
+    padding: clamp(1px, calc(var(--m-d) * .24), 2.5px);
+    background: radial-gradient(ellipse 32% 31% at 11% 9%, #fff 10%, transparent 86%),
+      radial-gradient(ellipse 18% 23% at 7% 89%, rgb(255 255 255 / 58%), transparent),
+      radial-gradient(ellipse 31% 33% at 89% 95%, color-mix(in srgb, var(--m-ice-hi) 76%, transparent), transparent 84%);
+    -webkit-mask: linear-gradient(#000000 0 0) content-box exclude, linear-gradient(#000000 0 0);
+    mask: linear-gradient(#000000 0 0) content-box exclude, linear-gradient(#000000 0 0);
+    pointer-events: none;
+  }
+}
+
+/* Opt out on the element or an ancestor, and whenever the user asks for less. */
+[data-matter-effects="opaque"] :is(.m-frosted-glass, .m-liquid-glass),
+[data-matter-effects="opaque"]:is(.m-frosted-glass, .m-liquid-glass) {
+  --m-opaque-edge: var(--m-flat-border);
+  --m-opaque-shading: var(--m-solid-shading);
+  background: #f4f5f6;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+[data-matter-effects="opaque"] .m-liquid-glass::before,
+[data-matter-effects="opaque"].m-liquid-glass::before { display: none; }
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .m-frosted-glass,
+  .m-liquid-glass {
+    --m-opaque-edge: var(--m-flat-border);
+    --m-opaque-shading: var(--m-solid-shading);
+    background: #f4f5f6;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .m-liquid-glass::before { display: none; }
+}
+
+@media (prefers-contrast: more) {
+  [data-background] { background-image: none; }
+  .m[class*="m-"] { outline: 2.5px solid var(--m-muted); }
+}
+
+@media (forced-colors: active) {
+  [data-background] { background: Canvas; color: CanvasText; }
+  .m[class*="m-"] {
+    background: Canvas;
+    color: CanvasText;
+    border: 1px solid CanvasText;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .m-liquid-glass::before, .m-glossy-enamel::before { display: none; }
+}
+
+@media print {
+  :root, [data-theme="dark"] { --m-canvas: #fff; --m-studio: #fff; --m-canvas-ink: #17191c; --m-canvas-muted: #454a52; --m-parent: #fff; --m-parent-hair: #707780; }
+  [data-background] { background-image: none !important; }
+  body { background: white !important; }
+  .m[class*="m-"] { background: white; outline: 1px solid var(--m-edge); box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .m-liquid-glass::before, .m-glossy-enamel::before { display: none; }
+}
+
+.m:focus-visible { outline: 3px solid var(--m-canvas-ink); outline-offset: 3px; } /* the ring sits on the canvas */
+.m :focus-visible { outline: 3px solid var(--m-ink); outline-offset: 3px; }

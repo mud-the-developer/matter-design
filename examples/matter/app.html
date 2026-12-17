@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en" data-relief="planar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Material studies · Matter Design</title>
+<link rel="stylesheet" href="../../assets/matter.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0 auto; width: min(90%, 1320px); font: 16px/1.5 Inter, "Noto Sans", Arial, sans-serif; }
+  button, a { color: inherit; font: inherit; cursor: pointer; }
+  button { display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+    border: none; padding: 0; background: transparent; min-height: 46px; text-align: start; }
+  a { display: inline-flex; gap: 12px; align-items: center; min-height: 46px; font-weight: 600;
+    text-decoration-thickness: 1px; text-underline-offset: 6px; }
+  button:focus-visible, a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+  header, nav, .brand, main, .choices, .samples { display: flex; align-items: center; }
+  header { justify-content: space-between; padding: 18px 0; border-bottom: 1px solid var(--m-parent-hair); }
+  .brand { gap: 12px; letter-spacing: -.04em; font-size: 23px; font-weight: 700; }
+  nav { gap: clamp(20px, 3vw, 50px); }
+  nav button, .eyebrow, h2, p { color: var(--m-canvas-muted); }
+  nav button { border-bottom: 2px solid transparent; }
+  button[aria-pressed="true"], button:hover { font-weight: 600; color: var(--m-canvas-ink); }
+  nav button[aria-pressed="true"], nav button:hover { border-color: currentColor; }
+  #paper { min-width: 9em; justify-content: end; }
+  main { gap: 5%; margin: clamp(24px, 2.15vw, 42px) 0; }
+  figure { margin: 0; width: 64%; flex: none; overflow: hidden; }
+  figure.curves { aspect-ratio: 16 / 9; }
+  figure img { display: block; width: 100%; }
+  .eyebrow, h2 { font-size: 14px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; }
+  h1 { margin: 14px 0 22px; line-height: 1.04; font-size: clamp(38px, 4.3vw, 66px); letter-spacing: -.055em; font-weight: 600; text-wrap: balance; }
+  p { max-width: 34ch; margin: 0 0 28px; line-height: 1.6; text-wrap: pretty; }
+  .choices, .samples { gap: 4%; align-items: start; padding: 0 0 16px; }
+  [hidden] { display: none !important; }
+  .choices section, .samples button { flex: 1; min-width: 0; border-top: var(--m-flat-w) solid currentColor; }
+  h2 { margin: 16px 0 10px; }
+  .choices button { width: 100%; min-height: 54px; justify-content: start; border-bottom: 1px solid var(--m-parent-hair); }
+  .sample { position: relative; display: grid; place-items: center; width: 54px; flex: none; }
+  .sample::before { content: ""; position: absolute; width: 100%; height: 3px; background: #456fa6; rotate: -12deg; }
+  [data-theme="dark"] .sample::before { background: #89b8ee; }
+  .sample .m { display: block; width: 38px; height: 38px; --m-r: 50%; --m-d: 4px; }
+  .choices [aria-pressed="true"]::after, .samples [aria-pressed="true"] .caption::after {
+    content: ""; margin-left: auto; width: 14px; height: 7px; border-left: 2px solid; border-bottom: 2px solid; transform: rotate(-45deg) translateY(-3px); }
+  .samples button { display: block; padding-top: 14px; }
+  .samples img { width: 100%; aspect-ratio: 2.5; object-fit: cover; object-position: center; display: block; }
+  .caption { display: flex; align-items: center; margin: 10px 6px 0 0; }
+  footer { padding: 8px 0 28px; border-top: 1px solid var(--m-parent-hair); }
+  @media (max-width: 900px) {
+    body { width: 92%; }
+    header { flex-wrap: wrap; gap: 10px; padding: 12px 0 0; }
+    nav { order: 1; width: 100%; justify-content: space-between; }
+    #paper { min-width: 0; }
+    main { display: block; }
+    figure { width: 100%; margin-bottom: 24px; }
+    h1 { margin: 6px 0 12px; }
+    p { max-width: 52ch; margin-bottom: 4px; }
+    .choices, .samples { display: grid; gap: 24px; padding-bottom: 28px; }
+    .samples button { display: flex; gap: 14px; width: 100%; }
+    .samples img { width: 33%; aspect-ratio: 16/9; }
+    .caption { flex: 1; margin-top: 0; }
+  }
+  @media (max-width: 420px) {
+    .brand { font-size: 18px; gap: 6px; }
+    .brand svg { width: 28px; }
+    #paper { gap: 6px; font-size: 14px; }
+    nav { gap: 8px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg width="38" height="28" viewBox="0 0 38 28" fill="none" stroke="currentColor" stroke-width="3.5" aria-hidden="true">
+      <ellipse cx="11" cy="14" rx="6" ry="12" transform="rotate(32 11 14)"/>
+      <ellipse cx="27" cy="14" rx="6" ry="12" transform="rotate(32 27 14)"/>
+    </svg>Matter Design
+  </div>
+  <nav aria-label="Studies">
+    <button data-study="curves" aria-pressed="true">Surfaces</button>
+    <button data-study="glass" aria-pressed="false">Refraction</button>
+    <button data-study="scale" aria-pressed="false">Scale</button>
+  </nav>
+  <button id="paper">
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+      <circle cx="10" cy="10" r="8.5" stroke="currentColor" stroke-width="1.5" fill="none"/>
+      <path d="M10 1.5a8.5 8.5 0 0 1 0 17Z" fill="currentColor"/>
+    </svg><span>Dark paper</span>
+  </button>
+</header>
+<main>
+  <figure class="curves"><img id="plate" src="links-study.png" alt="Matte ceramic, soft polished metal and liquid glass on three interlocking links."></figure>
+  <div aria-live="polite" aria-atomic="true">
+    <div class="eyebrow" id="position"></div>
+    <h1></h1>
+    <p id="cue"></p>
+    <a id="source">View study</a>
+  </div>
+</main>
+<div class="choices" aria-label="Finish by family" role="group"></div>
+<div class="samples" aria-label="Compare studies" role="group" hidden></div>
+<footer><a href="materials.html">Inspect browser controls <span aria-hidden="true">↗</span></a></footer>
+<script>
+  const root = document.documentElement;
+  const params = new URLSearchParams(location.search);
+  root.dataset.contrast = ['soft', 'sharp'].includes(params.get('contrast')) ? params.get('contrast') : 'balanced';
+  root.dataset.background = ['silk', 'studio'].includes(params.get('background')) ? params.get('background') : 'haze';
+  root.dataset.theme = params.get('theme') === 'dark' ? 'dark' : 'light';
+  for (const option of ['intensity', 'tint-strength']) {
+    const value = parseFloat(params.get(option));
+    if (value >= 0 && value <= 1) root.style.setProperty(`--m-${option}`, value);
+  }
+
+  // Each row of the curved study spans three links, one per family.
+  const families = ['Matte', 'Polished', 'Glassy'];
+  const positions = ['Left', 'Middle', 'Right'];
+  const curves = [
+    ['Matte Ceramic', 'The light rolls across a white body and turns sharply at the inside edge. The blue lines stop at the surface.'],
+    ['Soft Polished Metal', 'A narrow champagne highlight follows the curve. Below it, the silver picks up a soft reflection from the floor.'],
+    ['Liquid Glass', 'Follow the three blue lines. They bend at the rim, then come back into focus through the clear face.'],
+    ['Soft Clay', 'The shadow spreads over the whole bend. There is no bright seam where light gives way to shade.'],
+    ['Liquid Chrome', 'The dark reflection pinches at the crossing and opens into a broad fold as the metal turns.'],
+    ['Frosted Glass', 'The blue lines dissolve into a soft band. The metal behind the glass loses its sharp edge.'],
+    ['Satin Metal', 'The fine grain follows the turn. Look past it for the broad sweep of light that separates satin from ceramic.'],
+    ['Glossy Enamel', 'A short white reflection rides above an opaque body. There is no metal horizon below it.'],
+    ['Silver Glass', 'The rim holds a cool shadow. Unlike the other two glasses, this surface hides the lines behind it.']
+  ];
+  const studies = {
+    glass: [
+      ['Through glass', 'Follow the silver lines into the bend. Only the rim shifts them. The horizontal line crosses the same pane without changing height.', 'glass-registration'],
+      ['At the edge', 'Compare the angled mark at the upper left of each field. The right pane bends that mark but leaves both central crossings in place.', 'finish-study'],
+      ['Across the rim', 'Ceramic hides the hoop. The clear disc carries its reflection and three blue lines through the curved edge.', 'studio']
+    ],
+    scale: [
+      ['Polished metal', 'Follow the bowed reflection from a 200-pixel disc to a 28-pixel dot. Open the vector study to check the three diameters at full size.', 'scale-study'],
+      ['Nine finishes', 'Look across the three families. Then compare each large surface with the two smaller controls beside it.', 'materials'],
+      ['Light and dark', 'The same nine finishes on dark paper. Look for the edge of each glass against the ground.', 'materials-dark']
+    ]
+  };
+  const plate = document.querySelector('#plate');
+  const source = document.querySelector('#source');
+  const choices = document.querySelector('.choices');
+  const samples = document.querySelector('.samples');
+  const paper = document.querySelector('#paper');
+  const selected = {curves: 2, glass: 0, scale: 0};
+  let study = 'curves';
+
+  function preview(file) {
+    return `${file}.${file === 'materials-dark' ? 'svg' : 'png'}`;
+  }
+
+  function choose(index) {
+    selected[study] = index;
+    const curved = study === 'curves';
+    const dark = root.dataset.theme === 'dark';
+    const row = Math.floor(index / 3);
+    const column = index % 3;
+    const [name, note, file] = curved ? curves[index] : studies[study][index];
+    const print = curved ? `links-study${dark ? '-dark' : ''}.png` : preview(file);
+    plate.parentElement.classList.toggle('curves', curved);
+    plate.src = print;
+    plate.style.transform = curved ? `translateY(${-row * 100 / 3}%)` : '';
+    plate.alt = curved ? `Interlocking links, left to right: ${curves.slice(row * 3, row * 3 + 3).map(p => p[0]).join(', ')}.` : name;
+    document.querySelector('#position').textContent = curved ? `${families[column]}  /  ${positions[column]} link` : `${study === 'glass' ? 'Refraction' : 'Scale'}  /  0${index + 1}`;
+    document.querySelector('h1').textContent = name;
+    document.querySelector('#cue').textContent = note;
+    source.href = curved ? print : `${file}.svg`;
+    source.textContent = curved ? 'View all nine finishes ↗' : 'Open editable vector ↗';
+    paper.querySelector('span').textContent = dark ? 'Light paper' : 'Dark paper';
+    for (const button of (curved ? choices : samples).querySelectorAll('button')) {
+      button.setAttribute('aria-pressed', Number(button.dataset.index) === index);
+    }
+  }
+
+  families.forEach((family, column) => {
+    const section = document.createElement('section');
+    section.innerHTML = `<h2>${family}</h2>`;
+    for (let i = column; i < curves.length; i += 3) {
+      const name = curves[i][0];
+      const preset = name.toLowerCase().replaceAll(' ', '-');
+      section.insertAdjacentHTML('beforeend', `<button data-index="${i}"><span class="sample" aria-hidden="true"><span class="m m-${preset}" data-relief="shallow"></span></span>${name}</button>`);
+    }
+    choices.append(section);
+  });
+  for (const group of [choices, samples]) group.onclick = event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    choose(Number(button.dataset.index));
+    if (event.detail && plate.parentElement.getBoundingClientRect().top < 0) {
+      plate.parentElement.scrollIntoView({block: 'start'});
+    }
+  };
+  const tabs = document.querySelectorAll('[data-study]');
+  for (const tab of tabs) tab.onclick = () => {
+    study = tab.dataset.study;
+    for (const button of tabs) button.setAttribute('aria-pressed', button === tab);
+    choices.hidden = study !== 'curves';
+    samples.hidden = !choices.hidden;
+    samples.replaceChildren();
+    if (!samples.hidden) studies[study].forEach(([name, , file], index) => {
+      samples.insertAdjacentHTML('beforeend', `<button data-index="${index}"><img src="${preview(file)}" alt=""><span class="caption">${name}</span></button>`);
+    });
+    choose(selected[study]);
+  };
+  paper.onclick = () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    choose(selected[study]);
+  };
+  choose(selected.curves);
+</script>
+</body>
+</html>

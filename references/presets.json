@@ -1,0 +1,60 @@
+{
+  "conventions": {
+    "lengths": "Fractions of the smaller component side",
+    "length_fields": ["diffusion", "refraction_strength", "rim_thickness", "corner_radius", "shadow_softness"],
+    "light_direction": "Degrees clockwise from screen right, toward the light",
+    "material_tint": "sRGB hex body/veil color",
+    "microtexture_intensity": "Normalized channel noise amplitude before spatial taper",
+    "other_controls": "Normalized artist controls (0 to 1); not physical constants"
+  },
+  "modes": {
+    "silver": {
+      "transmission": 0.12,
+      "opacity": 0.94,
+      "diffusion": 0.0,
+      "refraction_strength": 0.0,
+      "material_tint": "#E6E8E9",
+      "rim_thickness": 0.016,
+      "rim_luminance": 0.44,
+      "internal_shading": 0.18,
+      "specular_intensity": 0.16,
+      "light_direction": 245,
+      "surface_roughness": 0.57,
+      "microtexture_intensity": 0.0,
+      "corner_radius": 0.22,
+      "shadow_softness": 0.034
+    },
+    "frosted": {
+      "transmission": 0.94,
+      "opacity": 0.28,
+      "diffusion": 0.061,
+      "refraction_strength": 0.0,
+      "material_tint": "#E6EBEC",
+      "rim_thickness": 0.013,
+      "rim_luminance": 0.28,
+      "internal_shading": 0.17,
+      "specular_intensity": 0.19,
+      "light_direction": 229,
+      "surface_roughness": 0.74,
+      "microtexture_intensity": 0.0,
+      "corner_radius": 0.22,
+      "shadow_softness": 0.052
+    },
+    "liquid": {
+      "transmission": 0.95,
+      "opacity": 0.24,
+      "diffusion": 0.014,
+      "refraction_strength": 0.145,
+      "material_tint": "#243F59",
+      "rim_thickness": 0.012,
+      "rim_luminance": 0.72,
+      "internal_shading": 0.32,
+      "specular_intensity": 0.47,
+      "light_direction": 224,
+      "surface_roughness": 0.30,
+      "microtexture_intensity": 0.0054,
+      "corner_radius": 0.22,
+      "shadow_softness": 0.051
+    }
+  }
+}

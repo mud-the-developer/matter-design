@@ -1,0 +1,4 @@
+interface:
+  display_name: "Matter Design"
+  short_description: "Design figures, slides and editable Figma artwork with distinct materials."
+  default_prompt: "Use $matter-design to design this figure, slide or interface. Derive the form from the brief and approved project artwork. Use material studies for light and finish only. For Figma, build editable layers and inspect the result."
