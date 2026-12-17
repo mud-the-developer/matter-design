@@ -50,7 +50,7 @@ Use [the selector](references/composition.md#select-a-reference) for one questio
 
 ## Install as a skill
 
-Use the `matter-design/` folder with `SKILL.md` at its root. For portable archives include `agents/`, `compat/`, `references/`, `examples/`, `assets/` and `tools/`. Omit `tests/` and `experiments/`.
+Use the `matter-design/` folder with `SKILL.md` at its root. For portable archives include `LICENSE`, `README.md`, `SKILL.md`, `agents/`, `compat/`, `references/`, `examples/`, `assets/` and `tools/`. Omit `tests/` and `experiments/`.
 
 For agents that discover project-local skills under `.agents/skills`, run this from the **target project's root**:
 
@@ -78,3 +78,9 @@ For an explicit legacy invocation, install the entry **next to** `matter-design`
 The entry has no rules of its own: it sends the agent to `matter-design` with Silver Glass as the default material, and maps Plain to Flat and Optical Glass to Liquid Glass. Silver Glass is now ice blue at its lateral edges; tint strength 0 gives the neutral look back, with the darker lateral rim kept. The raster preset key `optical` in `references/presets.json` is now `liquid`.
 
 Example requests: “Make this measurement diagram readable at print size.” “Restyle the dashboard; the controls should feel physical.” “Give this launch slide one polished metal hero object.” “Match the refraction in this icon on the actual hero background.”
+
+## License
+
+The [MIT License](LICENSE) covers the original code and instructions, including the skill, reference text, scripts and styles. Keep this README and the license with portable copies.
+
+The example artwork (including the images and vector studies under `examples/` and any artwork in `assets/`) is for reference. You may redistribute it unchanged with the tool, but the MIT grant does not cover separate reuse of the artwork or its depicted subjects. This does not restrict original work you create with the tools. Third-party material remains subject to its own terms.
